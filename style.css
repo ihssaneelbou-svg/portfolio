@@ -1,0 +1,321 @@
+/* ======================== */
+/* 1. VARIABLES & BASE CSS */
+/* ======================== */
+
+:root {
+    /* Primary Colors */
+    --clr-bg: #1f242d; /* Main background (Dark Gray) */
+    --clr-second-bg: #323946; /* Secondary background (Lighter Gray) */
+    --clr-main: #c19a00ee; /* Accent color (Cyan) */
+    --clr-text: #ededed; /* Main text color (Off-White) */
+
+    /* Typography */
+    --font-size-base: 16px;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Poppins', sans-serif; /* Ensure 'Poppins' is imported or change to another font */
+    text-decoration: none;
+    list-style: none;
+}
+
+body {
+    background: var(--clr-bg);
+    color: var(--clr-text);
+    font-size: var(--font-size-base);
+    min-height: 100vh; 
+}
+
+/* Main content padding for fixed navigation */
+main {
+    padding-top: 5rem; 
+}
+
+/* ======================== */
+/* 2. NAVIGATION BAR (HEADER) */
+/* ======================== */
+
+.navbar {
+    position: fixed; 
+    top: 0;
+    left: 0;
+    width: 100%;
+    padding: 1.5rem 9%;
+    background: var(--clr-bg);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    z-index: 100;
+    border-bottom: 1px solid var(--clr-second-bg); 
+}
+
+.logo {
+    font-size: 1.8rem;
+    color: var(--clr-text);
+    font-weight: 600;
+}
+
+.navbar a {
+    font-size: 1rem;
+    color: var(--clr-text);
+    font-weight: 500;
+    margin-left: 2rem;
+    transition: 0.3s;
+}
+
+.navbar a:hover,
+.navbar li.active a {
+    color: var(--clr-main); 
+}
+
+.navbar ul {
+    display: flex; 
+}
+
+/* ======================== */
+/* 3. HOME SECTION */
+/* ======================== */
+.home {
+    min-height: 100vh;
+    padding: 0 9%;
+    display: flex;
+    justify-content: space-between; 
+    align-items: center;
+    gap: 3rem; 
+} 
+
+.home-info {
+    max-width: 50%; 
+}
+
+.home-info h1 {
+    font-size: 3.5rem;
+    font-weight: 700;
+    line-height: 1.2;
+}
+
+.home-info h2 {
+    font-size: 2rem;
+    font-weight: 700;
+    color: var(--clr-main);
+    margin-bottom: 1rem;
+}
+
+.home-info p {
+    font-size: 1rem;
+    margin-bottom: 2rem;
+}
+
+/* CV Button */
+.btn {
+    display: inline-block;
+    padding: 0.75rem 2.5rem;
+    background: var(--clr-main);
+    border-radius: 0.4rem;
+    box-shadow: 0 0 1rem var(--clr-main);
+    font-size: 1rem;
+    color: var(--clr-bg);
+    letter-spacing: 0.1rem;
+    font-weight: 600;
+    transition: 0.5s ease;
+}
+
+.btn:hover {
+    box-shadow: none; 
+}
+
+/* Profile Image */
+.home-img {
+    width: 50%; 
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.home-img img {
+    max-width: 25rem; 
+    width: 100%; 
+    aspect-ratio: 1 / 1; 
+    object-fit: cover; 
+    border-radius: 50%; 
+    border: 0.4rem solid var(--clr-main); 
+    box-shadow: 0 0 1rem var(--clr-main);
+}
+
+/* ======================== */
+/* 4. CONTACT SECTION & FOOTER */
+/* ======================== */
+
+.contact {
+    text-align: center;
+    padding: 4rem 9%;
+    background: var(--clr-second-bg);
+}
+
+.contact h2 {
+    font-size: 2.5rem;
+    margin-bottom: 2rem;
+}
+
+.social-icons a {
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    width: 3rem;
+    height: 3rem;
+    background: transparent;
+    border: 0.1rem solid var(--clr-main);
+    border-radius: 50%;
+    font-size: 1.5rem;
+    color: var(--clr-main);
+    margin: 0 0.5rem;
+    transition: 0.5s ease;
+}
+
+.social-icons a:hover {
+    background: var(--clr-main);
+    color: var(--clr-second-bg);
+    box-shadow: 0 0 1rem var(--clr-main);
+}
+
+footer {
+    padding: 1rem;
+    text-align: center;
+    background: var(--clr-bg);
+    color: var(--clr-text);
+    border-top: 1px solid var(--clr-second-bg);
+}
+.skills {
+    position: relative;
+    padding: 6rem 9%;
+    text-align: center;
+    background: var(--clr-bg);
+    overflow: hidden;
+}
+
+/* Fond animé Particles.js */
+#particles-js {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 1;
+}
+
+/* Titre Skills */
+.skills h2 {
+    font-size: 2.5rem;
+    color: var(--clr-main);
+    margin-bottom: 3rem;
+    position: relative;
+    z-index: 2;
+}
+
+/* Conteneur des cartes */
+.skills-box {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 2rem;
+    position: relative;
+    z-index: 2;
+}
+
+/* Carte individuelle */
+.skill {
+    background: var(--clr-second-bg);
+    padding: 2rem;
+    border-radius: 0.8rem;
+    width: 220px;
+    box-shadow: 0 0 1rem rgba(0, 0, 0, 0.3);
+    transition: 0.3s ease;
+}
+
+.skill:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 0 1rem var(--clr-main);
+}
+
+/* Icônes de compétence */
+.skill img {
+    width: 60px;
+    margin-bottom: 1rem;
+}
+
+/* Nom et description */
+.skill h3 {
+    font-size: 1.5rem;
+    color: var(--clr-main);
+    margin-bottom: 0.5rem;
+}
+
+.skill p {
+    font-size: 0.9rem;
+    color: var(--clr-text);
+    line-height: 1.5;
+}
+/* ======================== */
+/* 6. EXPERIENCE SECTION */
+/* ======================== */
+
+.experience {
+    padding: 6rem 9%;
+    background: var(--clr-second-bg);
+    text-align: center;
+}
+
+.experience h2 {
+    font-size: 2.5rem;
+    color: var(--clr-main);
+    margin-bottom: 3rem;
+}
+
+.experience-container {
+    display: flex;
+    flex-direction: column;
+    gap: 2rem;
+    max-width: 900px;
+    margin: 0 auto;
+    text-align: left;
+}
+
+.experience-item {
+    background: var(--clr-bg);
+    padding: 2rem;
+    border-radius: 0.8rem;
+    box-shadow: 0 0 1rem rgba(0,0,0,0.3);
+    transition: transform 0.3s, box-shadow 0.3s;
+}
+
+.experience-item:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 0 1rem var(--clr-main);
+}
+
+.experience-item h3 {
+    color: var(--clr-main);
+    font-size: 1.5rem;
+    margin-bottom: 0.5rem;
+}
+
+.experience-item .date {
+    display: block;
+    color: var(--clr-text);
+    font-size: 0.9rem;
+    margin-bottom: 1rem;
+}
+
+.experience-item ul {
+    list-style: disc;
+    padding-left: 1.5rem;
+    color: var(--clr-text);
+}
+
+.experience-item ul li {
+    margin-bottom: 0.5rem;
+    line-height: 1.5;
+}
